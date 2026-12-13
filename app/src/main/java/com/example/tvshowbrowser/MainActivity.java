@@ -1,6 +1,10 @@
 package com.example.tvshowbrowser;
 
 import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -9,9 +13,18 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
-
+    String lastSearchPhrase;
+    List<Show> lastSearchList;
+EditText txtShow;
+Button btnSearch;
+TextView txtResult;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -22,16 +35,47 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-        try {
-            TVmazeClient c = new TVmazeClient();
-            JSONArray data = c.getShowData("batman");
-            if(data != null) {
-                System.out.println("Connection succesful");
-            } else {
-                System.out.println("Connection failed");
+        txtShow = findViewById(R.id.txtShow);
+        txtResult = findViewById(R.id.txtResult);
+        btnSearch = findViewById(R.id.btnSearch);
+
+        lastSearchList = new ArrayList<>();
+
+        btnSearch.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String s = txtShow.getText().toString();
+                lastSearchPhrase = s;
+
+                new Thread(() -> {
+                    try {
+                        TVmazeClient c = new TVmazeClient();
+                        JSONArray data = c.getShowData(s);
+                        if(data != null) {
+                            System.out.println("Connection succesful");
+                        } else {
+                            System.out.println("Connection failed");
+                            return;
+                        }
+                        if(data.length() <= 0) return;
+                        List<JSONObject> l = new ArrayList<>();
+                        for(int i = 0; i < data.length(); i++) {
+                            l.add(data.getJSONObject(i));
+                        }
+                        List<Show> searchedList = Show.parseList(l);
+                        lastSearchList = searchedList;
+                        runOnUiThread(() -> {
+                            StringBuilder builder = new StringBuilder();
+                            for(Show ss : searchedList) {
+                                builder.append(ss.name + ", ");
+                            }
+                            txtResult.setText(builder.toString());
+                        });
+                    } catch(Exception e) {
+                        e.printStackTrace();
+                    }
+                }).start();
             }
-        } catch(Exception e) {
-            e.printStackTrace();
-        }
+        });
     }
 }

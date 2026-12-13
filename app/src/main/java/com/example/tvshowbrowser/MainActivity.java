@@ -8,6 +8,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import org.json.JSONArray;
+
 public class MainActivity extends AppCompatActivity {
 
     @Override
@@ -20,6 +22,16 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-
+        try {
+            TVmazeClient c = new TVmazeClient();
+            JSONArray data = c.getShowData("batman");
+            if(data != null) {
+                System.out.println("Connection succesful");
+            } else {
+                System.out.println("Connection failed");
+            }
+        } catch(Exception e) {
+            e.printStackTrace();
+        }
     }
 }

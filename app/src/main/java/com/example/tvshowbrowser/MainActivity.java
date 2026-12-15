@@ -46,33 +46,40 @@ TextView txtResult;
             public void onClick(View v) {
                 String s = txtShow.getText().toString();
                 lastSearchPhrase = s;
-
+                btnSearch.setEnabled(false);
                 new Thread(() -> {
                     try {
                         TVmazeClient c = new TVmazeClient();
                         JSONArray data = c.getShowData(s);
+
                         if(data != null) {
                             System.out.println("Connection succesful");
+                            runOnUiThread(() -> {
+                                btnSearch.setEnabled(true);
+                            });
                         } else {
                             System.out.println("Connection failed");
+
+                            runOnUiThread(() -> {
+                                txtResult.setText("Connection failed");
+                                btnSearch.setEnabled(true);
+                            });
                             return;
                         }
+
                         if(data.length() <= 0) return;
                         List<JSONObject> l = new ArrayList<>();
+
                         for(int i = 0; i < data.length(); i++) {
                             l.add(data.getJSONObject(i));
                         }
+
                         List<Show> searchedList = Show.parseList(l);
                         lastSearchList = searchedList;
-                        runOnUiThread(() -> {
-                            StringBuilder builder = new StringBuilder();
-                            for(Show ss : searchedList) {
-                                builder.append(ss.name + ", ");
-                            }
-                            txtResult.setText(builder.toString());
-                        });
+
                     } catch(Exception e) {
                         e.printStackTrace();
+                        btnSearch.setEnabled(true);
                     }
                 }).start();
             }

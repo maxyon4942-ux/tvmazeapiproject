@@ -15,6 +15,8 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
+
 import com.squareup.picasso.Picasso;
 
 import org.json.JSONArray;
@@ -26,7 +28,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Show implements Serializable {
-    private Show show;
     public String name;
     public String type;
     public String language;
@@ -34,20 +35,16 @@ public class Show implements Serializable {
     public String[] image;
     public String summary;
 
-    public Show() {
-        this.show = this;
-    }
-
     public LinearLayout renderFull(Context context) {
         LinearLayout layout = new LinearLayout(context);
-        layout.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 250));
+        layout.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         layout.setOrientation(VERTICAL);
-        layout.setPadding(10, 10, 40, 10);
+        layout.setPadding(10, 10, 10, 10);
 
         ImageView imageView = new ImageView(context);
-        imageView.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 3));
+        imageView.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         if(this.image != null) {
-            Picasso.get().load(this.image[0])
+            Picasso.get().load(this.image[1])
                     .placeholder(R.drawable.notloaded)
                     .error(R.drawable.notloaded)
                     .into(imageView);
@@ -81,6 +78,16 @@ public class Show implements Serializable {
         textView.setGravity(TEXT_ALIGNMENT_CENTER);
         textView.setText(this.name);
 
+        Button button = getButton(context);
+
+        layout.addView(imageView);
+        layout.addView(textView);
+        layout.addView(button);
+        return layout;
+    }
+
+    @NonNull
+    private Button getButton(Context context) {
         Button button = new Button(context);
         button.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 2));
         button.setText(">");
@@ -89,15 +96,11 @@ public class Show implements Serializable {
             @Override
             public void onClick(View view) {
                 Intent intent = new Intent(context, ShowDisplayActivity.class);
-                intent.putExtra("show", show);
+                intent.putExtra("show", Show.this);
                 context.startActivity(intent);
             }
         });
-
-        layout.addView(imageView);
-        layout.addView(textView);
-        layout.addView(button);
-        return layout;
+        return button;
     }
 
     public static List<Show> parseList(List<JSONObject> list) throws JSONException {

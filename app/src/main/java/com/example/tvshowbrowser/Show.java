@@ -2,18 +2,18 @@ package com.example.tvshowbrowser;
 
 import static android.view.View.TEXT_ALIGNMENT_CENTER;
 import static android.widget.LinearLayout.HORIZONTAL;
+import static android.widget.LinearLayout.VERTICAL;
 
 import android.content.Context;
-import android.content.res.ColorStateList;
-import android.graphics.Color;
-import android.util.AttributeSet;
+import android.content.Intent;
+import android.os.Parcelable;
+import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-
-import androidx.core.content.ContextCompat;
+import android.widget.Toast;
 
 import com.squareup.picasso.Picasso;
 
@@ -21,11 +21,12 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
-public class Show {
+public class Show implements Serializable {
+    private Show show;
     public String name;
     public String type;
     public String language;
@@ -34,15 +35,30 @@ public class Show {
     public String summary;
 
     public Show() {
-        this.name = "aaa";
-        this.type = "typ";
-        this.language = "polski";
-        this.genres = new String[]{"aaa", "bbb"};
-        this.image = new String[]{"https://i.imgur.com/DvpvklR.png", "https://i.imgur.com/DvpvklR.png"};
-        summary = "opis";
+        this.show = this;
     }
 
-    public LinearLayout render(Context context) {
+    public LinearLayout renderFull(Context context) {
+        LinearLayout layout = new LinearLayout(context);
+        layout.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 250));
+        layout.setOrientation(VERTICAL);
+        layout.setPadding(10, 10, 40, 10);
+
+        ImageView imageView = new ImageView(context);
+        imageView.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 3));
+        if(this.image != null) {
+            Picasso.get().load(this.image[0])
+                    .placeholder(R.drawable.notloaded)
+                    .error(R.drawable.notloaded)
+                    .into(imageView);
+        } else {
+            imageView.setImageResource(R.drawable.notloaded);
+        }
+
+        layout.addView(imageView);
+        return layout;
+    }
+    public LinearLayout renderSearch(Context context) {
         LinearLayout layout = new LinearLayout(context);
         layout.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 250));
         layout.setOrientation(HORIZONTAL);
@@ -69,6 +85,14 @@ public class Show {
         button.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 2));
         button.setText(">");
         button.setTextSize(20);
+        button.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(context, ShowDisplayActivity.class);
+                intent.putExtra("show", show);
+                context.startActivity(intent);
+            }
+        });
 
         layout.addView(imageView);
         layout.addView(textView);

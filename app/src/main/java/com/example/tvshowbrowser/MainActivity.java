@@ -95,7 +95,7 @@ Button btnTest;
                             txtResult.setText("Pomyślnie wyszukano seriale.");
                             resultLayout.removeAllViews();
                             for(Show show : searchedList) {
-                                resultLayout.addView(show.render(MainActivity.this));
+                                resultLayout.addView(show.renderSearch(MainActivity.this));
                             }
                             btnSearch.setEnabled(true);
                         });

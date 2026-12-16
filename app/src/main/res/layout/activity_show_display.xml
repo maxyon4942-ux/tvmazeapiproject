@@ -13,6 +13,34 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:id="@+id/layoutFullResult">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="400dp"
+                android:layout_marginTop="20dp"
+                android:src="@drawable/notloaded"/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="BATMAN"
+                android:textSize="40dp"
+                android:gravity="center"/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Opis:"
+                android:layout_marginLeft="20dp"
+                android:textSize="20dp"/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="20dp"
+                android:layout_marginLeft="20dp"
+                android:text="LALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPIS"/>
+        </LinearLayout>
 
     </ScrollView>
 

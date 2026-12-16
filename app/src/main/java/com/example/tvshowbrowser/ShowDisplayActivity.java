@@ -29,8 +29,10 @@ ScrollView scrollView;
             Intent intent = getIntent();
             Show s = (Show)intent.getSerializableExtra("show");
             if(s == null) {
+                //Teksts informujacy o bledzie ze wczytaniem filmu
                 return;
             }
+            scrollView.removeAllViews();
             scrollView.addView(s.renderFull(ShowDisplayActivity.this));
         } catch (Exception ex) {
             textView.setText(ex.getMessage());

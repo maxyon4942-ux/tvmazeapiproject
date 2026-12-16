@@ -22,6 +22,7 @@ import com.squareup.picasso.Picasso;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
+import org.w3c.dom.Text;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -39,10 +40,11 @@ public class Show implements Serializable {
         LinearLayout layout = new LinearLayout(context);
         layout.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         layout.setOrientation(VERTICAL);
-        layout.setPadding(10, 10, 10, 10);
 
         ImageView imageView = new ImageView(context);
-        imageView.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        imageView.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 800));
+        //add top margin 20
+
         if(this.image != null) {
             Picasso.get().load(this.image[1])
                     .placeholder(R.drawable.notloaded)
@@ -52,7 +54,26 @@ public class Show implements Serializable {
             imageView.setImageResource(R.drawable.notloaded);
         }
 
+        TextView txtName = new TextView(context);
+        txtName.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        txtName.setText(this.name);
+        txtName.setTextSize(40);
+        txtName.setGravity(TEXT_ALIGNMENT_CENTER);
+
+        TextView t = new TextView(context);
+        t.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        t.setText("Opis:");
+        t.setTextSize(20);
+
+        TextView txtDesc = new TextView(context);
+        txtDesc.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        //add left and right margin 20
+        txtDesc.setText(this.summary);
+
         layout.addView(imageView);
+        layout.addView(txtName);
+        layout.addView(t);
+        layout.addView(txtDesc);
         return layout;
     }
     public LinearLayout renderSearch(Context context) {

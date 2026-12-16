@@ -5,6 +5,8 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#F3F4F6"
+    android:padding="20dp"
     tools:context=".MainActivity">
 
     <TextView
@@ -12,23 +14,29 @@
         android:layout_height="wrap_content"
         android:textAlignment="center"
         android:text="Wyszukiwarka seriali"
+        android:layout_marginTop="8dp"
+        android:textStyle="bold"
         android:textSize="30dp"/>
     <EditText
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Wpisz nazw serialu..."
+        android:minHeight="48dp"
+        android:hint="Wpisz nazwę serialu..."
+        android:paddingHorizontal="10dp"
         android:id="@+id/txtShow"/>
 
     <Button
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Wyszukaj"
+        android:backgroundTint="#2563EB"
+        android:textStyle="bold"
+        android:textSize="16dp"
         android:id="@+id/btnSearch"/>
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textAlignment="center"
-        android:text="aa"
         android:textSize="20dp"
         android:id="@+id/txtResult"/>
     <ScrollView

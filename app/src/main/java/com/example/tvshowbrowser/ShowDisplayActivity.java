@@ -2,6 +2,8 @@ package com.example.tvshowbrowser;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
@@ -13,6 +15,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class ShowDisplayActivity extends AppCompatActivity {
 TextView textView;
+Button btnBack;
 ScrollView scrollView;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,6 +28,7 @@ ScrollView scrollView;
             return insets;
         });
         scrollView = findViewById(R.id.layoutFullResult);
+        btnBack = findViewById(R.id.btnBack);
         try {
             Intent intent = getIntent();
             Show s = (Show)intent.getSerializableExtra("show");
@@ -37,5 +41,13 @@ ScrollView scrollView;
         } catch (Exception ex) {
             textView.setText(ex.getMessage());
         }
+
+        btnBack.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish();
+            }
+        });
+
     }
 }

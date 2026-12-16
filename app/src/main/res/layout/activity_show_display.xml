@@ -11,7 +11,8 @@
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="67"
         android:id="@+id/layoutFullResult">
         <LinearLayout
             android:layout_width="match_parent"
@@ -40,8 +41,37 @@
                 android:layout_marginRight="20dp"
                 android:layout_marginLeft="20dp"
                 android:text="LALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPISLALALLAOPIS"/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Typ: bla bla typ"
+                android:textSize="20dp"/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Gatunki: bla bla typ"
+                android:textSize="20dp"/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Język: bla bla typ"
+                android:textSize="20dp"/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Oficjalna strona: linklinklinl"
+                android:textSize="20dp"/>
         </LinearLayout>
 
     </ScrollView>
+    <Button
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Wróć do wyszukiwania"
+        android:backgroundTint="#2563EB"
+        android:textStyle="bold"
+        android:textSize="16dp"
+        android:layout_gravity="bottom"
+        android:id="@+id/btnBack"/>
 
 </LinearLayout>

@@ -20,13 +20,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
-    String lastSearchPhrase;
-List<Show> lastSearchList;
 EditText txtShow;
 Button btnSearch;
 TextView txtResult;
 LinearLayout resultLayout;
-Button btnTest;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -40,18 +37,9 @@ Button btnTest;
         txtShow = findViewById(R.id.txtShow);
         txtResult = findViewById(R.id.txtResult);
         btnSearch = findViewById(R.id.btnSearch);
-        btnTest = findViewById(R.id.btnTest);
 
         resultLayout = findViewById(R.id.layoutResult);
-
-        lastSearchList = new ArrayList<>();
-
-        btnTest.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                txtResult.setText("Yay works");
-            }
-        });
+        resultLayout.removeAllViews();
 
         btnSearch.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -61,8 +49,6 @@ Button btnTest;
                     txtResult.setText("Wprowadź nazwę serialu.");
                     return;
                 }
-
-                lastSearchPhrase = s;
                 btnSearch.setEnabled(false);
                 txtResult.setText("");
                 new Thread(() -> {
@@ -89,7 +75,6 @@ Button btnTest;
 
                         List<Show> searchedList = Show.parseList(l);
                         if(searchedList == null) gettingDataFailed();
-                        lastSearchList = searchedList;
 
                         runOnUiThread(() -> {
                             txtResult.setText("Pomyślnie wyszukano seriale.");
@@ -115,6 +100,7 @@ Button btnTest;
     private void gettingDataFailed(String message) {
         runOnUiThread(() -> {
             txtResult.setText(message);
+            resultLayout.removeAllViews();
             btnSearch.setEnabled(true);
         });
     }
